@@ -1,0 +1,17 @@
+node_modules/
+dist/
+.wrangler/
+.dev.vars*
+.env*
+wrangler.production.json
+*.log
+preview/
+.local/
+
+site/
+assets/review/
+api.txt
+*.sqlite*
+*.pem
+*.key
+*.zip

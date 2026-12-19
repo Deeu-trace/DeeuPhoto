@@ -1,0 +1,62 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  <meta name="color-scheme" content="only light">
+  <meta name="theme-color" content="#ffffff">
+  <title>Deeu — 作品</title>
+  <meta name="description" content="Deeu 的摄影与平面设计作品集。浏览摄影集、城市足迹、拍摄器材与年度影像回顾。">
+  <meta property="og:title" content="Deeu — 摄影与平面设计">
+  <meta property="og:type" content="website">
+  <link rel="icon" href="assets/mark.svg">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="opening.js"></script>
+  <script defer src="assets/sizes.js"></script>
+  <script defer src="title-ink.js"></script>
+  <script defer src="carousel.js"></script>
+  <script defer src="gear.js"></script>
+  <link rel="stylesheet" href="footprints.css">
+  <script defer src="assets/coast.js"></script>
+  <script defer src="cities.js"></script>
+  <link rel="stylesheet" href="exposure.css">
+  <script defer src="exposure.js"></script>
+  <script defer src="footprints.js"></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+<header>
+  <nav aria-label="作品分类">
+    <a class="nav-home" href="#home">主页</a>
+    <a href="#photography">摄影</a>
+    <a href="#design">平面设计</a>
+    <a href="#footprints">足迹</a>
+    <a href="#film">年度总结</a>
+    <a href="#gear">设备</a>
+  </nav>
+  <a class="brand" href="#home" aria-label="Deeu，回到首页">
+    <svg viewBox="0 0 131 44" fill="currentColor" aria-hidden="true">
+      <g transform="translate(3 0) skewX(-6)" fill-rule="evenodd">
+        <path d="M22 1h9v39h-9v-3C14 45 2 40 2 26.5S14 8 22 15Zm-5.6 31.9c7.8 0 8.1-13.5.1-13.5-7.8 0-7.9 13.5-.1 13.5Z"/>
+        <path id="e" d="M61 28.5H41c.8 5.6 8.1 7.1 11.1 3.1H61c-1.5 5.4-7 9.1-14.1 9.1-8.8 0-15-5.7-15-14.4 0-8.6 6.3-14.5 14.9-14.5C56 11.8 62.1 18 61 28.5ZM41 23.1h11.2c-1.1-6.2-10.2-6.2-11.2 0Z"/>
+        <use href="#e" x="29.6"/>
+        <path d="M92 12.5h9v15.2c0 7.6 10 6.4 10-1V12.5h9V40h-9v-3.4C105 44 92 41.5 92 30Z"/>
+      </g>
+      <g transform="translate(125 6)" fill="none" stroke="currentColor" stroke-width="1.15">
+        <circle r="5.1"/><path d="M1.8-1.3a2.2 2.2 0 1 0 0 2.6"/>
+      </g>
+    </svg>
+  </a>
+  <div class="social">
+    <!-- Add social links here -->
+    <button class="theme" aria-label="切换深浅背景" aria-pressed="false"><i></i></button>
+  </div>
+</header>
+<main tabindex="-1"></main>
+<dialog aria-label="查看大图">
+  <div class="viewer-top"><span class="frame-title"></span><button class="close" aria-label="关闭大图"><svg viewBox="0 0 24 24"><path d="M3 3l18 18M3 21 21 3"/></svg></button></div>
+  <div class="screen"></div>
+  <div class="viewer-foot"><button class="prev" aria-label="上一张"></button><span class="count" aria-live="polite"></span><button class="next" aria-label="下一张"></button></div>
+</dialog>
+</body>
+</html>
