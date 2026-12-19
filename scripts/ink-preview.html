@@ -1,0 +1,49 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Deeu · 影集笔迹试映</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+.controls{display:flex;flex-wrap:wrap;gap:16px;align-items:center;justify-content:center;padding:6vh 10px}
+.controls button,select,input{font:inherit;padding:8px 12px;border:1px solid currentColor;background:var(--paper);color:inherit}
+main{margin:9vh auto}
+output{display:block;text-align:center;font-size:12px;letter-spacing:.06em}
+</style>
+<div class="controls"><select aria-label="影集"></select><input id="name" aria-label="中文标题" size="10"><input id="caption" aria-label="英文题签" size="18"><button id="play">重播</button><button id="theme">黑 / 白</button></div>
+<main class="album"><div class="album-head"><div class="identity"><h1><span class="title"></span><span class="signature" lang="en"></span></h1></div></div></main>
+<output></output>
+<script src="../title-ink.js"></script>
+<script>
+const entries=[["tianjin-days", "津时", "Tianjin Days"], ["ease", "閒", "At Ease"], ["daydream", "昼陽眠", "Daydream"], ["nightfall", "夜隠染", "Nightfall"], ["leaves", "若葉時", "First Leaves"], ["summer", "過夏灯", "Summer Lights"], ["breeze", "昨日海风", "Sea Breeze"], ["red-walls", "红墙内外", "Beyond the Red Walls"], ["after-rain", "霁", "After the Rain"], ["lakes-and-peaks", "重湖叠巘", "Lakes and Peaks"], ["silver", "捻银", "Spun Silver"], ["moments-ii", "须臾·下", "Moments II"], ["moments-i", "须臾·上", "Moments I"], ["summer-clouds", "云翻涌成夏", "Summer Clouds"], ["sea-of-flowers", "繁花之海", "Sea of Flowers"], ["first-frames", "第一次拍摄", "First Frames"]];
+const select=document.querySelector('select'),main=document.querySelector('main');
+for(const [slug,name] of entries)select.add(new Option(name,slug));
+select.value="daydream";
+const titleInput=document.querySelector('#name'), captionInput=document.querySelector('#caption');
+function choose(){
+  const [,name,caption]=entries[select.selectedIndex];
+  titleInput.value=name;
+  captionInput.value=caption;
+  play();
+}
+let run=0;
+async function play(){
+ const id=++run;
+ const slug=select.value,name=titleInput.value,caption=captionInput.value;
+ const items=[main.querySelector('.title'),main.querySelector('.signature')];
+ main.dataset.album=slug;
+ items[0].textContent=name;
+ items[1].textContent=caption;
+ titleInk.mount(main);
+ await document.fonts.ready;
+ await new Promise(resolve=>requestAnimationFrame(()=>requestAnimationFrame(resolve)));
+ if(run!==id)return;
+ document.querySelector('output').textContent=items.map((el,i)=>
+   (i?'题签':'中文')+' · '+(el.style.maskImage?'笔迹':el.getAnimations().length?'淡入':'静态')).join('　　 ');
+}
+select.onchange=choose;
+document.querySelector('#play').onclick=play;
+document.querySelector('#theme').onclick=()=>{document.documentElement.classList.toggle('dark');play()};
+choose();
+</script>
+</html>

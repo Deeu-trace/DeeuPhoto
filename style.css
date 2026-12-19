@@ -1,7 +1,7 @@
 @font-face{font-family:Song;src:url(assets/fonts/notoserifsc.woff2)}
 @font-face{font-family:Ink;src:url(assets/fonts/mrssaintdelafield.woff2)}
-@font-face{font-family:Display;src:url(assets/fonts/bodoni-text.woff2)}
-@font-face{font-family:Display;font-style:italic;src:url(assets/fonts/bodoni-number-italic.woff2)}
+@font-face{font-family:Display;src:url(assets/fonts/roman.woff2)}
+@font-face{font-family:Display;font-style:italic;src:url(assets/fonts/italic.woff2)}
 /* Bodoni Moda text cuts: 9pt for numerals, 6pt for the small italic No. */
 @font-face{font-family:BodoniText;src:url(assets/fonts/bodoni-text.woff2)}
 @font-face{font-family:BodoniText;font-style:italic;src:url(assets/fonts/bodoni-number-italic.woff2)}

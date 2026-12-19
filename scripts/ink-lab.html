@@ -1,0 +1,124 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Deeu · 笔迹校样</title>
+<link rel="stylesheet" href="../style.css">
+<style>
+ body{max-width:1024px;width:92%;margin:4vh auto 8vh}
+ h1{font:36px/1.2 Georgia,serif;margin-bottom:20px}
+ p{color:#555;line-height:1.8}
+ input,button,select,textarea{font:inherit;border:1px solid #ccc;background:white;padding:8px}
+ textarea{width:100%;font:14px/1.6 monospace;resize:vertical}
+ button:hover{border-color:black}
+ .line{display:flex;gap:10px;align-items:center;flex-wrap:wrap;margin:12px 0}
+ #word{flex:1;min-width:145px}
+ svg{pointer-events:auto;width:100%;max-height:48vh;background:#fafafa;cursor:crosshair}
+ output{font:14px monospace}
+ #slider{flex:1;min-width:100px;accent-color:black}
+ #entry{user-select:all;overflow-wrap:anywhere;white-space:pre-wrap;font-size:15px}
+</style>
+<h1>Deeu <i>Ink Proof</i></h1>
+<div class="line">
+<select id="face" aria-label="字形"><option value="Song">中文 · 单字</option><option value="Ink">题签 · 整句</option><option value="Display">栏目 · 正体</option><option value="italic">栏目 · 斜体</option></select>
+<input id="word" aria-label="目标文字" value="日" autocomplete="off">
+<button id="example">例字「日」</button><button id="sample">例签 At Ease</button>
+</div>
+<svg id="paper" xmlns="http://www.w3.org/2000/svg">
+ <defs>
+  <pattern id="grid" width="10" height="10" patternUnits="userSpaceOnUse"><path d="M10 0H0V10" stroke="#ddd" stroke-width=".35" fill="none"/></pattern>
+  <mask id="ink" maskUnits="userSpaceOnUse" x="-100" y="-180" width="5000" height="360">
+    <g id="brush" transform="scale(1 -1)" stroke="white" stroke-linecap="round" stroke-linejoin="round" fill="none"></g>
+  </mask>
+  <text id="glyph" x="0" y="0" style="white-space:pre;font-size:100px"></text>
+ </defs>
+ <g id="guide">
+  <rect x="-100" y="-160" width="5000" height="320" fill="url(#grid)"/>
+  <path d="M0 -140V120 M-100 0H4900" stroke="#999" stroke-width=".45"/>
+  <use href="#glyph" fill="#d2d2d2"/>
+ </g>
+ <use href="#glyph" mask="url(#ink)"/>
+ <path id="spine" transform="scale(1 -1)" fill="none" stroke="#c44" stroke-width=".42"/>
+</svg>
+<div class="line"><output id="xy">x 0　y 0</output><button id="play">慢放</button><input type="range" aria-label="进度" min="0" max="1000" value="1000" id="slider"><label><input type="checkbox" id="proof" checked> 底字与中线</label><output id="stats"></output></div>
+<p>每格 10 单位，向上为正。点击落笔，继续点击连线，按住 Shift 点击另起一笔。直接在下方编辑 Q、C 调曲线。换字会清空路径，请先复制。</p>
+<textarea id="path" rows="5" aria-label="SVG 中线"></textarea>
+<pre id="entry"></pre>
+<p>灰色是字形，黑色是笔刷已覆盖的部分。慢放按笔长分时，省去收尾补白，便于找漏笔。工具沿用项目字体，缺字时浏览器会回退。最终效果以影集页为准。</p>
+<script>
+const el=id=>document.getElementById(id);
+const face=el('face'),word=el('word'),input=el('path'),glyph=el('glyph'),paper=el('paper'),slider=el('slider');
+let parts=[],total=0,frame=0;
+function paint(){
+  let remain=total*slider.value/1000;
+  for(const {node,length} of parts){
+    const t=Math.min(1,Math.max(0,remain/length));
+    node.setAttribute('opacity',t>0?1:0);
+    node.setAttribute('stroke-dashoffset',1.1*(1-t));
+    remain-=length;
+  }
+  el('stats').value=parts.length+' 笔 · '+Math.round(slider.value/10)+'%';
+}
+function paths(){
+  cancelAnimationFrame(frame);
+  const d=input.value.trim().replace(/\s+/g,' ');
+  el('spine').setAttribute('d',d);
+  el('brush').replaceChildren();
+  parts=[];total=0;
+  for(const segment of d.split(/ (?=M)/).filter(Boolean)){
+    const node=document.createElementNS(paper.namespaceURI,'path');
+    node.setAttribute('d',segment);
+    node.setAttribute('pathLength','1');
+    node.setAttribute('stroke-dasharray','1.1 2');
+    el('brush').append(node);
+    const length=Math.max(20,node.getTotalLength());
+    total+=length;
+    parts.push({node,length});
+  }
+  el('entry').textContent=JSON.stringify(word.value)+': '+JSON.stringify(d)+',';
+  paint();
+}
+async function update(d=''){
+  const key=face.value;
+  glyph.style.fontFamily=key==='italic'?'Display':key==='Song'?'Song,serif':key;
+  glyph.style.fontStyle=key==='italic'?'italic':'normal';
+  glyph.textContent=word.value;
+  el('brush').setAttribute('stroke-width',key==='Song'?13:key==='Ink'?11:17);
+  slider.value=1000;
+  input.value=d;paths();
+  glyph.getBBox();
+  await document.fonts.ready;
+  const box=glyph.getBBox();
+  const x=Math.min(-20,box.x-10);
+  paper.setAttribute('viewBox',[x,-110,Math.max(120,box.x+box.width+20)-x,160].join(' '));
+}
+function coords(e){
+  const p=new DOMPoint(e.clientX,e.clientY).matrixTransform(paper.getScreenCTM().inverse());
+  return [Math.round(p.x),Math.round(-p.y)];
+}
+paper.onpointermove=e=>{const [x,y]=coords(e);el('xy').value='x '+x+'　y '+y};
+paper.onclick=e=>{
+  const [x,y]=coords(e);
+  if(y>110||y< -50)return;
+  input.value=input.value.trimEnd()+(!input.value.trim()?'M':e.shiftKey?' M':'L')+x+' '+y;
+  slider.value=1000;paths();
+};
+el('proof').onchange=e=>{for(const id of ['guide','spine'])el(id).style.display=e.target.checked?'':'none'};
+el('play').onclick=()=>{
+  cancelAnimationFrame(frame);
+  const start=performance.now();
+  function tick(now){
+    slider.value=Math.min(1000,(now-start)/3);
+    paint();
+    if(slider.value<1000)frame=requestAnimationFrame(tick);
+  }
+  frame=requestAnimationFrame(tick);
+};
+slider.oninput=()=>{cancelAnimationFrame(frame);paint()};
+input.oninput=paths;
+word.oninput=face.onchange=()=>update();
+el('example').onclick=()=>{face.value='Song';word.value='日';update('M23 77V-6 M23 73H77V-6 M23 38H77 M23 3H77')};
+el('sample').onclick=()=>{face.value='Ink';word.value='At Ease';update('M-11 2C44 -8 65 73 87 70L57 2Q53 -6 46 12Q26 40 12 27Q5 14 91 20 M85 39L149 44 M114 42Q53 -31 111 18 M122 70Q222 63 200 72C152 68 97 31 155 42C229 54 95 16 130 0C145 -4 157 9 180 -3 M210 12C230 36 164 -7 196 1L208 12Q181 -16 233 21L225 1Q211 8 219 0Q229 -3 258 18C269 38 212 -25 276 18')};
+el('example').click();
+</script>
+</html>

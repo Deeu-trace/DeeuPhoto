@@ -2,7 +2,13 @@
 
 一个可以在自己电脑上管理、导出为静态网页的摄影作品集。用精选轮播展示近期作品，按影集浏览照片，也可以在地图上串起拍摄足迹。另有平面设计、年度回顾、视频和器材页面。
 
-[浏览原站](https://photo.deeu.cc/) · [下载源码 ZIP](https://github.com/Deeu-trace/DeeuPhoto/archive/refs/heads/main.zip) · [下载静态示例](https://github.com/Deeu-trace/DeeuPhoto/releases/latest/download/DeeuPhoto-demo.zip) · [反馈问题](https://github.com/Deeu-trace/DeeuPhoto/issues)
+## 在线示例网站
+
+**[https://photo.deeu.cc/](https://photo.deeu.cc/)**
+
+打开网站，进入「摄影」并点开任意影集，即可体验中文标题与英文题签的书写动画。线上展示的是 Deeu 的真实作品，下载版使用程序生成的示例图。
+
+[下载源码 ZIP](https://github.com/Deeu-trace/DeeuPhoto/archive/refs/heads/main.zip) · [下载静态示例](https://github.com/Deeu-trace/DeeuPhoto/releases/latest/download/DeeuPhoto-demo.zip) · [反馈问题](https://github.com/Deeu-trace/DeeuPhoto/issues)
 
 ![摄影页截图，使用程序生成的示例风景](preview.jpg)
 
@@ -30,6 +36,12 @@ npm run dev
 2. 在「精选照片」里选择首页轮播图。进入「足迹」给城市关联影集，在「平面设计」和「年度总结」管理设计与视频。
 3. 在 index.html 修改站名、描述、页头 SVG 和社交链接，在 app.js 修改页面标题与年度文字。opening.js 的开场动画会读取页头 SVG 的 #e 和 use，替换标志时请同步修改动画或移除对应 script。器材资料在 gear.js，城市资料在 cities.js 和 footprints.js。
 4. 年度长图放在 assets/review/2025/，命名为 01.jpg 到 08.jpg。缺图时会生成示例。修改源码或长图后重启开发服务。
+
+## 如何画标题笔迹
+
+[笔迹绘制指南](INK.md) · [下载独立笔迹工具包](https://github.com/Deeu-trace/DeeuPhoto/releases/latest/download/DeeuPhoto-Ink-Kit.zip)
+
+解压后双击打开 **scripts/ink-lab.html**，在字形上点击描出笔画中线，Shift + 点击另起一笔。把生成的键值复制到 title-ink.js，中文按单字存入 song，英文题签按整句存入 autographs。打开 **scripts/ink-preview.html**，输入自己的标题和题签，点击重播检查。缺少路径时对应文字会淡入。指南还包括字体补字、曲线调整、逐帧检查和常见问题。
 
 ## 导出与部署
 

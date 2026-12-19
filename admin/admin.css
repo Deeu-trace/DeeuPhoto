@@ -1,7 +1,7 @@
 @font-face{font-family:Song;src:url(/assets/fonts/notoserifsc.woff2) format('woff2')}
 @font-face{font-family:Ink;src:url(/assets/fonts/mrssaintdelafield.woff2) format('woff2')}
-@font-face{font-family:Display;src:url(/assets/fonts/bodoni-text.woff2) format('woff2')}
-@font-face{font-family:Display;font-style:italic;src:url(/assets/fonts/bodoni-number-italic.woff2) format('woff2')}
+@font-face{font-family:Display;src:url(/assets/fonts/roman.woff2) format('woff2')}
+@font-face{font-family:Display;font-style:italic;src:url(/assets/fonts/italic.woff2) format('woff2')}
 :root{
   --ink:#101010;--paper:#ffffff;--muted:rgb(16 16 16 / .52);--line:rgb(16 16 16 / .14);
   --soft:rgb(16 16 16 / .045);--danger:#b3261e;--side:5vw;--page:min(92vw,1380px);
